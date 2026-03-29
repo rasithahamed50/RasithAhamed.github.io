@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rasith Ahamed — Magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f2eb;--ink:#0e0e0e;--paper:#fffef9;--rule:#d4c9b0;
+  --accent:#c41e3a;--accent2:#1a1a2e;--gold:#b8860b;
+  --sans:'Outfit',sans-serif;--serif:'Playfair Display',serif;--mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;}
+
+/* NAV — newspaper header */
+header{border-bottom:3px solid var(--ink);padding:0 5%;}
+.header-top{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);}
+.header-date{font-family:var(--mono);font-size:10px;color:#666;letter-spacing:1px;}
+.header-contact{font-family:var(--mono);font-size:10px;color:#666;}
+.header-name{text-align:center;padding:20px 0 16px;}
+.header-name h1{font-family:var(--serif);font-size:clamp(40px,7vw,90px);font-weight:900;letter-spacing:-2px;line-height:0.95;}
+.header-tagline{font-family:var(--mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#666;margin-top:10px;}
+.header-nav{display:flex;justify-content:center;gap:0;border-top:1px solid var(--rule);margin-top:0;}
+.header-nav a{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:10px 20px;border-right:1px solid var(--rule);transition:background 0.2s;}
+.header-nav a:first-child{border-left:1px solid var(--rule);}
+.header-nav a:hover{background:var(--ink);color:var(--paper);}
+
+/* HERO */
+#hero{display:grid;grid-template-columns:2fr 1fr;gap:0;border-bottom:2px solid var(--ink);max-width:100%;}
+.hero-left{padding:60px 5% 60px;border-right:1px solid var(--rule);}
+.hero-kicker{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.hero-kicker::before{content:'';width:24px;height:2px;background:var(--accent);}
+.hero-headline{font-family:var(--serif);font-size:clamp(36px,5vw,72px);font-weight:900;line-height:1.0;margin-bottom:24px;letter-spacing:-1px;}
+.hero-headline em{font-style:italic;color:var(--accent);}
+.hero-body{font-size:16px;color:#444;line-height:1.8;max-width:520px;margin-bottom:32px;font-weight:300;}
+.hero-byline{font-family:var(--mono);font-size:11px;color:#888;border-top:1px solid var(--rule);padding-top:16px;display:flex;gap:24px;}
+.hero-right{padding:40px 32px;display:flex;flex-direction:column;gap:24px;}
+.sidebar-box{border:1px solid var(--rule);padding:20px;}
+.sidebar-box h3{font-family:var(--serif);font-size:14px;font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px;}
+.sidebar-stat{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--bg);}
+.sidebar-stat .num{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--accent);}
+.sidebar-stat .lbl{font-family:var(--mono);font-size:9px;color:#888;letter-spacing:1px;text-transform:uppercase;}
+.pull-quote{background:var(--ink);color:var(--paper);padding:20px;font-family:var(--serif);font-size:16px;font-style:italic;line-height:1.5;}
+.pull-quote span{display:block;font-family:var(--mono);font-size:9px;font-style:normal;color:#aaa;margin-top:10px;letter-spacing:2px;}
+
+/* SECTIONS */
+section{padding:60px 5%;border-bottom:1px solid var(--rule);}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px;border-bottom:2px solid var(--ink);padding-bottom:12px;}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:2px;}
+.sec-title{font-family:var(--serif);font-size:clamp(24px,3.5vw,42px);font-weight:900;}
+
+/* SKILLS */
+.skills-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);}
+.skill-col{background:var(--paper);padding:20px 16px;}
+.skill-col h4{font-family:var(--serif);font-size:13px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--rule);}
+.skill-col ul{list-style:none;}
+.skill-col ul li{font-size:12px;color:#555;padding:4px 0;border-bottom:1px dotted var(--rule);display:flex;align-items:center;gap:6px;}
+.skill-col ul li::before{content:'▸';color:var(--accent);font-size:10px;}
+
+/* EXPERIENCE */
+.exp-feature{display:grid;grid-template-columns:1fr 2px 2fr;gap:32px;align-items:start;}
+.exp-meta{text-align:right;}
+.exp-meta .company{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:6px;}
+.exp-meta .year{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:2px;}
+.exp-meta .loc{font-size:12px;color:#888;margin-top:8px;}
+.exp-divider{background:var(--ink);width:2px;}
+.exp-role-title{font-family:var(--serif);font-size:18px;font-style:italic;margin-bottom:16px;color:#444;}
+.exp-list{list-style:none;}
+.exp-list li{font-size:13px;color:#444;padding:7px 0;border-bottom:1px dotted var(--rule);display:flex;gap:10px;}
+.exp-list li::before{content:'—';color:var(--accent);}
+
+/* PROJECTS — 3-column spread */
+.proj-spread{display:grid;grid-template-columns:3fr 2fr;gap:1px;background:var(--rule);margin-bottom:1px;}
+.proj-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);}
+.proj-main{background:var(--paper);padding:32px;}
+.proj-main .proj-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.proj-main h3{font-family:var(--serif);font-size:28px;font-weight:900;line-height:1.2;margin-bottom:14px;}
+.proj-main p{font-size:14px;color:#555;line-height:1.8;margin-bottom:16px;}
+.award-banner{background:var(--accent);color:#fff;padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:1px;}
+.proj-secondary{background:var(--paper);padding:32px;}
+.proj-secondary .proj-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.proj-secondary h3{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.3;margin-bottom:14px;}
+.proj-secondary p{font-size:13px;color:#555;line-height:1.7;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.ptag{padding:3px 8px;border:1px solid var(--rule);font-family:var(--mono);font-size:9px;color:#888;}
+
+/* Software project card */
+.proj-software{background:var(--paper);padding:32px;grid-column:1/-1;}
+.proj-software .proj-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#1a6e8e;margin-bottom:10px;}
+.proj-software h3{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.2;margin-bottom:14px;}
+.proj-software p{font-size:13px;color:#555;line-height:1.8;margin-bottom:16px;max-width:680px;}
+.proj-link-banner{display:inline-flex;align-items:center;gap:10px;background:var(--accent2);color:#fff;padding:10px 18px;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-decoration:none;transition:background 0.2s;}
+.proj-link-banner:hover{background:#2e2e50;}
+.proj-link-banner::before{content:'↗';font-size:14px;}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);}
+.cert-box{background:var(--paper);padding:20px;text-align:center;}
+.cert-box .ico{font-size:24px;margin-bottom:10px;}
+.cert-box .name{font-family:var(--serif);font-size:13px;font-weight:700;line-height:1.3;margin-bottom:6px;}
+.cert-box .org{font-family:var(--mono);font-size:9px;color:#888;letter-spacing:1px;}
+
+footer{text-align:center;padding:30px;border-top:3px solid var(--ink);font-family:var(--mono);font-size:10px;color:#888;letter-spacing:2px;}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.vis{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .skills-cols,.certs-grid{grid-template-columns:1fr 1fr;}
+  .proj-spread,.proj-row{grid-template-columns:1fr;}
+  .proj-software{grid-column:auto;}
+  .exp-feature{grid-template-columns:1fr;}.exp-divider{display:none;}.exp-meta{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-date">VOL. I — 2025 EDITION · RAMANATHAPURAM, TN</div>
+    <div class="header-contact">rasithahamed50@gmail.com · +91 75388 62130</div>
+  </div>
+  <div class="header-name">
+    <h1>Rasith Ahamed N</h1>
+    <div class="header-tagline">Electronics & Communication · Embedded Systems · IoT Engineering</div>
+  </div>
+  <div class="header-nav">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Awards</a>
+  </div>
+</header>
+
+<div id="hero">
+  <div class="hero-left">
+    <div class="hero-kicker">Final Year Engineer · Anna University</div>
+    <h2 class="hero-headline">Building Hardware<br/>That Thinks<br/>for <em>Itself</em></h2>
+    <p class="hero-body">A final-year ECE student with hands-on experience in embedded systems and IoT — from Arduino-based internship deployments to award-winning prototypes presented at ISTE Tech Expo 2025.</p>
+    <div class="hero-byline">
+      <span>B.E. Electronics & Communication</span>
+      <span>CGPA: 7.54 / 10</span>
+      <span>Expected May 2026</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="sidebar-box">
+      <h3>At a Glance</h3>
+      <div class="sidebar-stat"><span class="num">3+</span><span class="lbl">Prototypes Built</span></div>
+      <div class="sidebar-stat"><span class="num">7.54</span><span class="lbl">CGPA / 10</span></div>
+      <div class="sidebar-stat"><span class="num">4</span><span class="lbl">Certifications</span></div>
+      <div class="sidebar-stat"><span class="num">1</span><span class="lbl">Industry Internship</span></div>
+    </div>
+    <div class="pull-quote">
+      "Passionate about the intersection of microcontrollers, IoT, and intelligent circuit design."
+      <span>— Rasith Ahamed N</span>
+    </div>
+  </div>
+</div>
+
+<section id="skills" class="reveal">
+  <div class="sec-head">
+    <span class="sec-num">§ 01</span>
+    <h2 class="sec-title">Technical Capabilities</h2>
+  </div>
+  <div class="skills-cols">
+    <div class="skill-col"><h4>Embedded & IoT</h4><ul><li>Arduino</li><li>MCU Programming</li><li>Sensor Interfacing</li><li>IoT Protocols</li><li>Real-Time Systems</li></ul></div>
+    <div class="skill-col"><h4>Programming</h4><ul><li>C (Basic)</li><li>Python</li><li>Functions & Loops</li><li>File Handling</li><li>Arduino IDE</li></ul></div>
+    <div class="skill-col"><h4>Electronics</h4><ul><li>Digital Circuits</li><li>Analog Circuits</li><li>PCB Design</li><li>PCB Fabrication</li><li>Hardware Debug</li></ul></div>
+    <div class="skill-col"><h4>Competencies</h4><ul><li>Prototyping</li><li>Data Acquisition</li><li>Fault Detection</li><li>Power Management</li><li>Circuit Testing</li></ul></div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="sec-head">
+    <span class="sec-num">§ 02</span>
+    <h2 class="sec-title">Industry Experience</h2>
+  </div>
+  <div class="exp-feature">
+    <div class="exp-meta">
+      <div class="company">SD Pro Solutions<br/>Pvt. Ltd.</div>
+      <div class="year">2025</div>
+      <div class="loc">Industry Internship</div>
+    </div>
+    <div class="exp-divider"></div>
+    <div>
+      <div class="exp-role-title">Embedded Systems & IoT Intern</div>
+      <ul class="exp-list">
+        <li>Built and deployed Arduino-based embedded applications with end-to-end development experience from prototyping to testing.</li>
+        <li>Integrated multiple sensors for real-time data acquisition and implemented IoT communication protocols.</li>
+        <li>Diagnosed and resolved hardware faults through systematic debugging, reducing rework time on prototype boards.</li>
+        <li>Gained practical exposure to real-time constraints including timing, memory, and power management.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="sec-head">
+    <span class="sec-num">§ 03</span>
+    <h2 class="sec-title">Featured Projects</h2>
+  </div>
+
+  <!-- Hardware Projects Row -->
+  <div class="proj-spread">
+    <div class="proj-main">
+      <div class="proj-label">Project No. 01 · Hardware Prototype</div>
+      <h3>Fuel Level & Density Monitoring System</h3>
+      <p>Designed and built a sensor-based fuel monitoring prototype using a microcontroller, enabling real-time level and density readings. Implemented live data display logic, eliminating manual measurement entirely.</p>
+      <div class="award-banner">🏆 Certificate of Appreciation — ISTE Tech Expo 2025</div>
+    </div>
+    <div class="proj-secondary">
+      <div class="proj-label">Project No. 02 · Final Year</div>
+      <h3>IoT Underground Cable Fault Detection</h3>
+      <p>Engineering a fault-detection prototype to identify and localize underground cable faults using short and open circuit logic with IoT-enabled data transmission.</p>
+      <div class="proj-tags"><span class="ptag">IoT</span><span class="ptag">Embedded</span><span class="ptag">Fault Detection</span><span class="ptag">Circuit Logic</span></div>
+    </div>
+  </div>
+
+  <!-- Software Project Row -->
+  <div style="background:var(--rule);padding:1px 0 0 0;">
+    <div class="proj-software">
+      <div class="proj-label">Project No. 03 · Software · Live Web App</div>
+      <h3>IoT Sensor Dashboard <em style="font-style:italic;color:var(--gold);">(AURA)</em></h3>
+      <p>A fully deployed web-based IoT dashboard that visualises live sensor data in real time. Built as a software companion to hardware IoT systems, the dashboard bridges embedded data collection with a clean browser interface — making sensor readings accessible from anywhere. Hosted live on Render.</p>
+      <div class="proj-tags" style="margin-bottom:16px;">
+        <span class="ptag">IoT</span><span class="ptag">Web Dashboard</span><span class="ptag">Real-Time Data</span><span class="ptag">Sensor Visualisation</span><span class="ptag">Deployed</span>
+      </div>
+      <a class="proj-link-banner" href="https://iot-dashboard-ssby.onrender.com" target="_blank" rel="noopener">
+        View Live Dashboard — iot-dashboard-ssby.onrender.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="reveal">
+  <div class="sec-head">
+    <span class="sec-num">§ 04</span>
+    <h2 class="sec-title">Certifications & Awards</h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-box"><div class="ico">🏢</div><div class="name">Internship Completion Certificate</div><div class="org">SD Pro Solutions Pvt. Ltd.</div></div>
+    <div class="cert-box"><div class="ico">🏆</div><div class="name">Certificate of Appreciation</div><div class="org">ISTE Tech Expo 2025</div></div>
+    <div class="cert-box"><div class="ico">⚙️</div><div class="name">Workshop Certificate</div><div class="org">Basic Arduino and IoT</div></div>
+    <div class="cert-box"><div class="ico">🔧</div><div class="name">PCB Design Certificate</div><div class="org">Design & Fabrication</div></div>
+  </div>
+</section>
+
+<footer>© 2025 Rasith Ahamed N · Ramanathapuram, Tamil Nadu · B.E. ECE, Anna University · rasithahamed50@gmail.com</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
